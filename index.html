@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spam Organization</title>
+    <style>
+        /* إعادة ضبط الصفحة وتطبيق الوضع الداكن */
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* كانفاس تأثير الشرار الأحمر المتساقط */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* جعل المحتوى فوق الخلفية التفاعلية */
+        .content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        /* الشريط المتحرك العلوي */
+        .marquee-container {
+            width: 100%;
+            max-width: 360px;
+            background-color: rgba(255, 71, 87, 0.15);
+            border: 1px solid rgba(255, 71, 87, 0.4);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            padding: 5px 0;
+        }
+
+        .marquee-text {
+            display: inline-block;
+            white-space: nowrap;
+            color: #ff4757;
+            font-weight: bold;
+            font-size: 0.9rem;
+            animation: marquee 12s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* زر تشغيل الموسيقى */
+        .music-btn {
+            background-color: #1e1e1e;
+            color: #ff4757;
+            border: 1px solid #ff4757;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .music-btn:hover {
+            background-color: #ff4757;
+            color: #ffffff;
+        }
+
+        /* تنسيق العنوان الرئيسي */
+        h1 {
+            color: #ff4757;
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(255, 71, 87, 0.5);
+        }
+
+        /* تنسيق النص الفرعي */
+        p.subtitle {
+            font-size: 1.2rem;
+            color: #ccc;
+            margin-bottom: 15px;
+        }
+
+        /* تنسيق النص المظلل */
+        mark {
+            background-color: #ff4757;
+            color: #ffffff;
+            padding: 5px 12px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        /* حاوية الصور والتأثيرات */
+        .img-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            width: 100%;
+            max-width: 320px;
+        }
+
+        /* تنسيق الصور */
+        .main-img {
+            width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+            border: 2px solid #333;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .main-img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 12px 30px rgba(255, 71, 87, 0.4);
+        }
+
+        /* وصف العبارة تحت الصورة */
+        .image-caption {
+            font-size: 0.95rem;
+            color: #ff4757;
+            font-weight: bold;
+            background: rgba(255, 71, 87, 0.1);
+            padding: 8px 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 71, 87, 0.3);
+            width: 100%;
+            box-sizing: border-box;
+            line-height: 1.5;
+        }
+
+        /* قسم العبارات والأقوال */
+        .quotes-container {
+            width: 100%;
+            max-width: 360px;
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .quote-card {
+            background-color: #1a1a1a;
+            border-right: 4px solid #ff4757;
+            padding: 12px 15px;
+            border-radius: 8px;
+            text-align: right;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #e0e0e0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: transform 0.2s;
+        }
+
+        .quote-card:hover {
+            transform: translateX(-5px);
+            background-color: #222222;
+        }
+
+        /* بطاقة المطور والتواصل */
+        .developer-card {
+            margin-top: 35px;
+            padding: 20px;
+            background-color: #1e1e1e;
+            border-radius: 15px;
+            border: 1px solid #333;
+            width: 100%;
+            max-width: 320px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            box-sizing: border-box;
+        }
+
+        .developer-card h3 {
+            margin: 0 0 15px 0;
+            color: #ff4757;
+            font-size: 1.1rem;
+        }
+
+        /* أزرار التواصل الاجتماعي */
+        .social-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .social-btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.95rem;
+            transition: transform 0.2s, opacity 0.2s;
+            display: block;
+            border: none;
+            cursor: pointer;
+        }
+
+        .whatsapp {
+            background-color: #25D366;
+        }
+
+        .instagram {
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+        }
+
+        .share-btn {
+            background-color: #ff4757;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="particles-canvas"></canvas>
+
+    <div class="content">
+
+        <div class="marquee-container">
+            <div class="marquee-text">مرحباً بك في المقر الرسمي لمنظمة SPAM — القوة هي ألا تنكسر مطلقاً</div>
+        </div>
+
+        <button class="music-btn" id="musicToggle" onclick="toggleAudio()">🎵 تشغيل الموسيقى</button>
+
+        <h1>SPAM</h1>
+        <p class="subtitle">مرحبا بك في منظمة اسبام</p>
+        <mark>Don't come near</mark>
+
+        <div class="img-container">
+            <img class="main-img" src="https://img.wattpad.com/d44e030621a58e3be0dcd29160fb91c3a1d8f2e8/68747470733a2f2f73332e616d617a6f6e6177732e636f6d2f776174747061642d6d656469612d736572766963652f53746f7279496d6167652f6e7076506c636a696c7041544f673d3d2d3135322e313761303133646134363335663961653235303034383435303738332e6a7067" alt="Sukuna">
+        </div>
+
+        <div class="img-container">
+            <img class="main-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdhUwQXRs6tbPv43hB0gtf91b_2eotn1_ENQVrULczIIcyog3Qmkv4-RAs&s=10" alt="Dark Vibe">
+            <div class="image-caption">« أصعب المعارك هي التي تحارب فيها صمتك، كي لا يكتشف أحد حجم ما تحمله داخل قلبك. »</div>
+        </div>
+
+        <div class="img-container">
+            <img class="main-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_Oz1LzQCvfgqzSy9_1VBeyN_deSyw7B1S-R9GV9gZB5AsxJFYgJ1nTLBq&s=10" alt="Exhaustion">
+            <div class="image-caption">« لستُ متعباً جسدياً فحسب، بل إن روحي هي التي أرهقها الوقوف طويلاً في منتصف الطريق. »</div>
+        </div>
+
+        <div class="img-container">
+            <img class="main-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRS5b4TX_j_Fi8j_ytTIoeVX8b0KfMBDNOn6_0tR9YJFw&s=10" alt="Jungle Law">
+            <div class="image-caption">« هذا العالم يمشي بقانون الغابة إن لم تقتل ستقتل. »</div>
+        </div>
+
+        <div class="quotes-container">
+            <div class="quote-card">أقسى المعارك هي التي تخوضها مع نفسك.</div>
+            <div class="quote-card">القوة هي أن تبتسم في وجه من ينتظر بكاءك.</div>
+            <div class="quote-card">تذكر الوعد الذي قطعته على نفسك، عد إلى المسار الصحيح.</div>
+            <div class="quote-card">الجبال لا تهتز، لكنها صمدت طويلاً أمام الرياح.</div>
+            <div class="quote-card">خلف كل صمتٍ مهيب، تراكمات من القوة لا يدركها الثرثارون.</div>
+            <div class="quote-card">أحياناً يكون الصمت هو الردّ الأكثر رعباً وقوة.</div>
+            <div class="quote-card">الصمت هو السلاح الذي لا يخطئ هدفه أبداً.</div>
+            <div class="quote-card">لا تُقاس القوة بما تفعله أمام الناس، بل بما تفعله حين تظن أنك قد انكسرت.</div>
+        </div>
+
+        <div class="developer-card">
+            <h3>تطوير: عل جروت</h3>
+            <div class="social-buttons">
+                <a href="https://wa.me/201006562153" target="_blank" class="social-btn whatsapp">تواصل عبر الواتساب</a>
+                <a href="https://www.instagram.com/spamkill13?igsh=eXdmemJkM25mdWdk" target="_blank" class="social-btn instagram">تابعنا على انستجرام</a>
+                <button onclick="copySiteLink()" class="social-btn share-btn">🔗 نسخ رابط الموقع</button>
+            </div>
+        </div>
+
+    </div>
+
+    <audio id="bgMusic" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+    <script>
+        // كود تشغيل/إيقاف الموسيقى
+        var audio = document.getElementById("bgMusic");
+        var musicBtn = document.getElementById("musicToggle");
+
+        function toggleAudio() {
+            if (audio.paused) {
+                audio.play();
+                musicBtn.innerHTML = "⏸️ إيقاف الموسيقى";
+            } else {
+                audio.pause();
+                musicBtn.innerHTML = "🎵 تشغيل الموسيقى";
+            }
+        }
+
+        // كود نسخ رابط الموقع
+        function copySiteLink() {
+            navigator.clipboard.writeText(window.location.href);
+            alert("تم نسخ رابط الموقع بنجاح!");
+        }
+
+        // كود تأثير الشرار الأحمر المتساقط في الخلفية
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        const particles = [];
+        const particleCount = 40;
+
+        for (let i = 0; i < particleCount; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                radius: Math.random() * 2 + 1,
+                speedY: Math.random() * 1 + 0.5,
+                opacity: Math.random()
+            });
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#ff4757';
+
+            particles.forEach(p => {
+                ctx.globalAlpha = p.opacity;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fill();
+
+                p.y += p.speedY;
+                if (p.y > canvas.height) {
+                    p.y = 0;
+                    p.x = Math.random() * canvas.width;
+                }
+            });
+
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+    </script>
+
+</body>
+</html>
