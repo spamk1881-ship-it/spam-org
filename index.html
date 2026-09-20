@@ -301,6 +301,96 @@
     <audio id="bgMusic" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
 
     <script>
+       // تعريف الـ Bin IDs لكل قسم بشكل مستقل
+const INFO_BIN_ID = "6aaf7d86ac6210605ae1b52f";
+const GALLERY_BIN_ID = "6aaf7ed9ac6210605ae1b7fc";
+ const STORY_BIN_ID = "6aaf7f05ac6210605ae1b83c";
+// مفتاح الـ API المشترك
+const API_KEY = "$2a$10$2c/DUQivZwNvSVYRQGnlEuElNizwxbVdOLn9eo6M9BiLikV23lYWG";
+// دالة حفظ وتحديث الجالري
+async function updateGalleryCloudStorage() {
+    try {
+        let response = await fetch(`https://api.jsonbin.io/v3/b/${GALLERY_BIN_ID}`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-Master-Key': API_KEY
+            },
+            body: JSON.stringify(products) // أو مصفوفة الجالري الخاصة بك
+        });
+
+        if (response.ok) {
+            showToast("تم تحديث وحفظ الجالري في السحابة بنجاح");
+        } else {
+            showToast("فشل الحفظ السحابي للجالري، تأكد من صلاحيات الـ API");
+        }
+    } catch (err) {
+        showToast("خطأ في الاتصال بالإنترنت!");
+    }
+}
+
+// دالة جلب بيانات الجالري
+async function fetchGalleryFromCloud() {
+    try {
+        let response = await fetch(`https://api.jsonbin.io/v3/b/${GALLERY_BIN_ID}/latest`, {
+            method: 'GET',
+            headers: {
+                'X-Master-Key': API_KEY
+            }
+        });
+
+        if (response.ok) {
+            let data = await response.json();
+            products = data.record || [];
+            renderProducts();
+        }
+    } catch (error) {
+        showToast("خطأ في تحميل بيانات الجالري");
+    }
+}
+
+        // دالة حفظ وتحديث ماي ستوري
+async function updateStoryCloudStorage() {
+    try {
+        let response = await fetch(`https://api.jsonbin.io/v3/b/${STORY_BIN_ID}`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-Master-Key': API_KEY
+            },
+            body: JSON.stringify(myStories) // أو مصفوفة الستوري الخاصة بك
+        });
+
+        if (response.ok) {
+            showToast("تم حفظ ونشر القصة في السحابة بنجاح");
+        } else {
+            showToast("فشل حفظ القصة سحابياً");
+        }
+    } catch (err) {
+        showToast("خطأ في الاتصال بالإنترنت!");
+    }
+}
+
+// دالة جلب بيانات ماي ستوري
+async function fetchStoryFromCloud() {
+    try {
+        let response = await fetch(`https://api.jsonbin.io/v3/b/${STORY_BIN_ID}/latest`, {
+            method: 'GET',
+            headers: {
+                'X-Master-Key': API_KEY
+            }
+        });
+
+        if (response.ok) {
+            let data = await response.json();
+            myStories = data.record || [];
+            renderStories(); // دالة العرض الخاصة بالستوري
+        }
+    } catch (error) {
+        showToast("خطأ في تحميل القصص");
+    }
+}
+
         // كود تشغيل/إيقاف الموسيقى
         var audio = document.getElementById("bgMusic");
         var musicBtn = document.getElementById("musicToggle");
